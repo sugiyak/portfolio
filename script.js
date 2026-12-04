@@ -1,13 +1,6 @@
 // ---------- project data ----------
 const projects = [
   {
-    name: "SecondNote.ai",
-    img: "images/secondnote.jpg",
-    link: "https://secondnote.ai",
-    desc: "AI-powered transcription service that converts video and audio files into accurate transcripts and automatically generates meeting minutes.",
-    tech: ["Next.js", "TypeScript", "Google Gemini API", "Supabase", "FFmpeg", "Tailwind CSS"],
-  },
-  {
     name: "Chopper",
     img: "images/chopper.jpg",
     link: "https://text-chopper.netlify.app",

@@ -64,8 +64,7 @@ const detailDesc = document.getElementById("detail-desc");
 const detailTags = document.getElementById("detail-tags");
 const detailLink = document.getElementById("detail-link");
 
-let active = -1;   // project shown in the detail panel
-let pinned = -1;   // project kept open by a click
+let active = -1;   // project shown in the detail panel (changes on click only)
 
 const buttons = projects.map((p, i) => {
   // preload screenshots so the panel doesn't flash empty
@@ -78,9 +77,9 @@ const buttons = projects.map((p, i) => {
   btn.textContent = p.name;
   btn.setAttribute("role", "option");
   btn.setAttribute("aria-controls", "detail");
-  btn.addEventListener("mouseenter", () => show(i));
-  btn.addEventListener("focus", () => show(i));
-  btn.addEventListener("click", () => togglePin(i));
+  // hovering only moves the ▶ cursor; the panel changes on click,
+  // so moving the mouse to the "Visit site" link can't switch projects
+  btn.addEventListener("click", () => (i === active ? hide() : show(i)));
   li.appendChild(btn);
   list.appendChild(li);
   return btn;
@@ -112,25 +111,13 @@ function show(i) {
 
 function hide() {
   active = -1;
+  say("The slime is waiting for a command.");
   detail.classList.remove("is-open");
   buttons.forEach((b) => {
     b.classList.remove("is-active");
     b.setAttribute("aria-selected", "false");
   });
 }
-
-function togglePin(i) {
-  pinned = pinned === i ? -1 : i;
-  buttons.forEach((b, j) => b.classList.toggle("is-pinned", j === pinned));
-  if (pinned === -1) say("The slime is waiting for a command.");
-  else { active = -1; show(i); }
-}
-
-// collapse when the pointer leaves the window, unless something is pinned
-worksWindow.addEventListener("mouseleave", () => {
-  if (pinned === -1) hide();
-  else show(pinned);
-});
 
 // arrow-key navigation inside the menu
 list.addEventListener("keydown", (e) => {

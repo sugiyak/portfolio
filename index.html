@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kei Sugiyama | Portfolio</title>
+  <meta name="description" content="Portfolio of Kei Sugiyama: Agentic AI Teacher, localization specialist and full-stack developer.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+
+    <!-- LEFT: portfolio command menu -->
+    <section class="window menu-window" id="works" aria-labelledby="works-title">
+      <h2 class="window-title" id="works-title">WORKS</h2>
+      <ul class="command-list" id="project-list" role="listbox" aria-label="Portfolio projects"></ul>
+
+      <div class="detail" id="detail" aria-live="polite">
+        <div class="detail-inner">
+          <a class="shot" id="detail-shot" href="#" target="_blank" rel="noopener">
+            <img id="detail-img" src="" alt="">
+          </a>
+          <h3 id="detail-title"></h3>
+          <p id="detail-desc"></p>
+          <ul class="tags" id="detail-tags"></ul>
+          <a class="command-link" id="detail-link" href="#" target="_blank" rel="noopener">Visit site</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER: the slime -->
+    <section class="center">
+      <button class="slime-btn" id="slime" aria-label="Poke the slime">
+        <svg class="slime" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="body-grad" cx="38%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#8fd3ff"/>
+              <stop offset="45%" stop-color="#3b9cf0"/>
+              <stop offset="100%" stop-color="#1757c2"/>
+            </radialGradient>
+            <radialGradient id="shadow-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#000" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse class="slime-shadow" cx="200" cy="318" rx="170" ry="18" fill="url(#shadow-grad)"/>
+
+          <g class="slime-body">
+            <!-- rounded dome, no horn -->
+            <path d="M 52 304
+                     C 14 304, 10 262, 34 222
+                     C 62 172, 104 70, 200 70
+                     C 296 70, 338 172, 366 222
+                     C 390 262, 386 304, 348 304
+                     Z"
+                  fill="url(#body-grad)" stroke="#0b2a66" stroke-width="6" stroke-linejoin="round"/>
+            <!-- gloss -->
+            <ellipse cx="138" cy="128" rx="34" ry="18" fill="#fff" opacity=".55" transform="rotate(-28 138 128)"/>
+            <ellipse cx="104" cy="164" rx="8" ry="6" fill="#fff" opacity=".5"/>
+
+            <!-- eyes -->
+            <g class="eye" data-max-x="11" data-max-y="15">
+              <ellipse class="eye-white" cx="152" cy="196" rx="26" ry="33" fill="#fff" stroke="#0b2a66" stroke-width="5"/>
+              <g class="pupil">
+                <ellipse cx="152" cy="196" rx="13" ry="17" fill="#111"/>
+                <circle cx="147" cy="189" r="4.5" fill="#fff"/>
+              </g>
+            </g>
+            <g class="eye" data-max-x="11" data-max-y="15">
+              <ellipse class="eye-white" cx="248" cy="196" rx="26" ry="33" fill="#fff" stroke="#0b2a66" stroke-width="5"/>
+              <g class="pupil">
+                <ellipse cx="248" cy="196" rx="13" ry="17" fill="#111"/>
+                <circle cx="243" cy="189" r="4.5" fill="#fff"/>
+              </g>
+            </g>
+
+            <!-- cheeks -->
+            <ellipse cx="112" cy="246" rx="16" ry="8" fill="#ff7fb0" opacity=".45"/>
+            <ellipse cx="288" cy="246" rx="16" ry="8" fill="#ff7fb0" opacity=".45"/>
+
+            <!-- mouth -->
+            <path class="mouth" d="M 168 248 Q 200 284 232 248 Q 200 262 168 248 Z"
+                  fill="#7a1530" stroke="#0b2a66" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </button>
+
+      <div class="window message-window" aria-live="polite">
+        <p id="message">A friendly slime appears!</p>
+        <span class="caret" aria-hidden="true">▼</span>
+      </div>
+    </section>
+
+    <!-- RIGHT: profile + links -->
+    <aside class="side">
+      <section class="window status-window" aria-labelledby="name-title">
+        <h1 class="window-title" id="name-title">KEI SUGIYAMA</h1>
+        <dl class="stats">
+          <div><dt>CLASS</dt><dd>Agentic AI Teacher</dd></div>
+          <div><dt>GUILD</dt><dd>Amazon</dd></div>
+          <div><dt>PREV</dt><dd>Localization Consultant</dd></div>
+        </dl>
+      </section>
+
+      <section class="window profile-window" aria-labelledby="profile-title">
+        <h2 class="window-title" id="profile-title">PROFILE</h2>
+        <p class="profile-text" id="profile-text" data-text="Hi, I'm Kei Sugiyama. I work as an Agentic AI Teacher at Amazon, where I train AI and automate the operational parts of training that don't need human evaluation, so the process stays as lean as possible.&#10;&#10;Before that, I was a Localization Consultant. I researched the localization issues customers were running into, identified their root causes, and proposed ways to improve the process.&#10;&#10;That work builds on 10+ years in game and technical localization. I also build full-stack web apps, a skill I picked up through MIT's full-stack web development certificate program."></p>
+      </section>
+
+      <section class="window links-window" aria-labelledby="links-title">
+        <h2 class="window-title" id="links-title">LINKS</h2>
+        <ul class="command-list">
+          <li><a class="command" href="https://www.linkedin.com/in/kei-sugiyak" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="command" href="https://github.com/sugiyak" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </section>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

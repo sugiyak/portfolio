@@ -1,0 +1,246 @@
+// ---------- project data ----------
+const projects = [
+  {
+    name: "SecondNote.ai",
+    img: "images/secondnote.jpg",
+    link: "https://secondnote.ai",
+    desc: "AI-powered transcription service that converts video and audio files into accurate transcripts and automatically generates meeting minutes.",
+    tech: ["Next.js", "TypeScript", "Google Gemini API", "Supabase", "FFmpeg", "Tailwind CSS"],
+  },
+  {
+    name: "Chopper",
+    img: "images/chopper.jpg",
+    link: "https://text-chopper.netlify.app",
+    desc: "Translation editor that splits long text with Sentence Boundary Detection and lets you edit your translation in a simple, elegant interface.",
+    tech: ["Next.js", "TypeScript", "shadcn/ui"],
+  },
+  {
+    name: "Cultural Magazine",
+    img: "images/hooked_magazine.jpg",
+    link: "https://hooked-magazine.com",
+    desc: "Fully responsive magazine site with smooth animations and modern design.",
+    tech: ["Next.js", "TypeScript", "SCSS", "Supabase"],
+  },
+  {
+    name: "Mapper",
+    img: "images/gmapTable.jpg",
+    link: "https://gmapstableviewer.netlify.app",
+    desc: "Search for multiple places and directions at once, then export the results straight to Excel.",
+    tech: ["React", "Google Maps API", "CSS", "React Bootstrap"],
+  },
+  {
+    name: "MyBank",
+    img: "images/myBank.jpg",
+    link: "https://kei-mybank.netlify.app",
+    desc: "Banking app with a RESTful API on the MERN stack. Capstone project for MIT's web development certificate program.",
+    tech: ["React", "Node.js (Express)", "MongoDB Atlas", "Firebase Auth", "AWS EC2", "Nginx", "Docker"],
+  },
+];
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- message box ----------
+const messageEl = document.getElementById("message");
+let messageTimer;
+function say(text) {
+  clearInterval(messageTimer);
+  if (reduceMotion) { messageEl.textContent = text; return; }
+  let i = 0;
+  messageEl.textContent = "";
+  messageTimer = setInterval(() => {
+    messageEl.textContent = text.slice(0, ++i);
+    if (i >= text.length) clearInterval(messageTimer);
+  }, 28);
+}
+
+// ---------- works menu ----------
+const list = document.getElementById("project-list");
+const worksWindow = document.getElementById("works");
+const detail = document.getElementById("detail");
+const detailImg = document.getElementById("detail-img");
+const detailShot = document.getElementById("detail-shot");
+const detailTitle = document.getElementById("detail-title");
+const detailDesc = document.getElementById("detail-desc");
+const detailTags = document.getElementById("detail-tags");
+const detailLink = document.getElementById("detail-link");
+
+let active = -1;   // project shown in the detail panel
+let pinned = -1;   // project kept open by a click
+
+const buttons = projects.map((p, i) => {
+  // preload screenshots so the panel doesn't flash empty
+  new Image().src = p.img;
+
+  const li = document.createElement("li");
+  const btn = document.createElement("button");
+  btn.className = "command";
+  btn.type = "button";
+  btn.textContent = p.name;
+  btn.setAttribute("role", "option");
+  btn.setAttribute("aria-controls", "detail");
+  btn.addEventListener("mouseenter", () => show(i));
+  btn.addEventListener("focus", () => show(i));
+  btn.addEventListener("click", () => togglePin(i));
+  li.appendChild(btn);
+  list.appendChild(li);
+  return btn;
+});
+
+function show(i) {
+  if (i === active) return;
+  active = i;
+  const p = projects[i];
+  detailImg.src = p.img;
+  detailImg.alt = `Screenshot of ${p.name}`;
+  detailShot.href = p.link;
+  detailTitle.textContent = p.name;
+  detailDesc.textContent = p.desc;
+  detailTags.replaceChildren(...p.tech.map((t) => {
+    const li = document.createElement("li");
+    li.textContent = t;
+    return li;
+  }));
+  detailLink.href = p.link;
+  detailLink.setAttribute("aria-label", `Visit ${p.name}`);
+  detail.classList.add("is-open");
+  buttons.forEach((b, j) => {
+    b.classList.toggle("is-active", j === i);
+    b.setAttribute("aria-selected", j === i);
+  });
+  say(`You chose ${p.name}!`);
+}
+
+function hide() {
+  active = -1;
+  detail.classList.remove("is-open");
+  buttons.forEach((b) => {
+    b.classList.remove("is-active");
+    b.setAttribute("aria-selected", "false");
+  });
+}
+
+function togglePin(i) {
+  pinned = pinned === i ? -1 : i;
+  buttons.forEach((b, j) => b.classList.toggle("is-pinned", j === pinned));
+  if (pinned === -1) say("The slime is waiting for a command.");
+  else { active = -1; show(i); }
+}
+
+// collapse when the pointer leaves the window, unless something is pinned
+worksWindow.addEventListener("mouseleave", () => {
+  if (pinned === -1) hide();
+  else show(pinned);
+});
+
+// arrow-key navigation inside the menu
+list.addEventListener("keydown", (e) => {
+  const i = buttons.indexOf(document.activeElement);
+  if (i === -1) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); buttons[(i + 1) % buttons.length].focus(); }
+  if (e.key === "ArrowUp")   { e.preventDefault(); buttons[(i - 1 + buttons.length) % buttons.length].focus(); }
+});
+
+// ---------- profile typewriter ----------
+const profileEl = document.getElementById("profile-text");
+const profileText = profileEl.dataset.text;
+if (reduceMotion) {
+  profileEl.textContent = profileText;
+} else {
+  // the untyped rest stays invisible so the box doesn't grow while typing
+  let n = 0;
+  const typed = document.createTextNode("");
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  cursor.textContent = "▋";
+  const rest = document.createElement("span");
+  rest.className = "untyped";
+  rest.setAttribute("aria-hidden", "true");
+  profileEl.append(typed, cursor, rest);
+  profileEl.setAttribute("aria-label", profileText);
+  const render = () => {
+    typed.data = profileText.slice(0, n);
+    rest.textContent = profileText.slice(n);
+  };
+  render();
+  const typing = setInterval(() => {
+    n++;
+    render();
+    if (n >= profileText.length) {
+      clearInterval(typing);
+      cursor.remove();
+      profileEl.removeAttribute("aria-label");
+    }
+  }, 22);
+  // click to skip
+  profileEl.addEventListener("click", () => { n = profileText.length - 1; });
+}
+
+// ---------- slime eyes ----------
+const eyes = [...document.querySelectorAll(".eye")].map((g) => ({
+  g,
+  white: g.querySelector(".eye-white"),
+  pupil: g.querySelector(".pupil"),
+  maxX: +g.dataset.maxX,
+  maxY: +g.dataset.maxY,
+  x: 0, y: 0, tx: 0, ty: 0,
+}));
+
+let pointer = null;
+const setPointer = (x, y) => { pointer = { x, y }; };
+window.addEventListener("mousemove", (e) => setPointer(e.clientX, e.clientY));
+window.addEventListener("touchmove", (e) => setPointer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+window.addEventListener("touchstart", (e) => setPointer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+document.addEventListener("mouseleave", () => { pointer = null; });
+
+function tick() {
+  for (const eye of eyes) {
+    if (pointer) {
+      const r = eye.white.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = pointer.x - cx;
+      const dy = pointer.y - cy;
+      const d = Math.hypot(dx, dy) || 1;
+      const reach = Math.min(d / (r.width * 3), 1); // close to the eye = small move
+      eye.tx = (dx / d) * reach * eye.maxX;
+      eye.ty = (dy / d) * reach * eye.maxY;
+    } else {
+      eye.tx = 0;
+      eye.ty = 0;
+    }
+    // ease toward the target so the eyes feel soft
+    eye.x += (eye.tx - eye.x) * 0.25;
+    eye.y += (eye.ty - eye.y) * 0.25;
+    eye.pupil.setAttribute("transform", `translate(${eye.x.toFixed(2)} ${eye.y.toFixed(2)})`);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// random blinking
+function blink() {
+  eyes.forEach((e) => e.g.classList.add("is-blinking"));
+  setTimeout(() => eyes.forEach((e) => e.g.classList.remove("is-blinking")), 130);
+  setTimeout(blink, 2500 + Math.random() * 3500);
+}
+if (!reduceMotion) setTimeout(blink, 2000);
+
+// ---------- poke the slime ----------
+const slime = document.getElementById("slime");
+const pokeLines = [
+  "The slime jumps for joy!",
+  "The slime wants you to check out the WORKS menu.",
+  "The slime wobbles happily.",
+  "The slime says: Kei is open to new quests!",
+  "Squish! The slime is fine.",
+];
+let pokeIndex = 0;
+slime.addEventListener("click", () => {
+  slime.classList.remove("is-jumping");
+  void slime.offsetWidth; // restart the animation
+  slime.classList.add("is-jumping", "is-happy");
+  say(pokeLines[pokeIndex++ % pokeLines.length]);
+});
+slime.addEventListener("animationend", (e) => {
+  if (e.animationName === "jump") slime.classList.remove("is-jumping", "is-happy");
+});

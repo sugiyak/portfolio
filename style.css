@@ -1,0 +1,330 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  --bg-top: #0a0f2e;
+  --bg-bottom: #1b2c6b;
+  --win-bg: #000;
+  --win-line: #fff;
+  --text: #fff;
+  --dim: #a9b4d8;
+  --accent: #ffd94a;
+  --font: "DotGothic16", "Hiragino Sans", "Courier New", monospace;
+}
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  background:
+    radial-gradient(ellipse 60% 22% at 50% 82%, rgba(90, 200, 120, .28), transparent 70%),
+    linear-gradient(var(--bg-top), var(--bg-bottom));
+  background-attachment: fixed;
+  -webkit-font-smoothing: none;
+}
+
+a { color: inherit; }
+
+/* ---------- layout ---------- */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr minmax(280px, 360px);
+  gap: 32px;
+  align-items: start;
+  max-width: 1400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.center {
+  position: sticky;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+.side { display: flex; flex-direction: column; gap: 20px; }
+
+/* ---------- retro RPG window ---------- */
+.window {
+  position: relative;
+  background: var(--win-bg);
+  border: 4px solid var(--win-line);
+  border-radius: 10px;
+  /* thin black outline outside the white frame + drop shadow */
+  box-shadow: 0 0 0 3px #000, 0 10px 0 3px rgba(0, 0, 0, .35);
+  padding: 26px 22px 18px;
+}
+
+.window-title {
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  margin: 0;
+  padding: 0 10px;
+  background: var(--win-bg);
+  font-size: 18px;
+  font-weight: normal;
+  letter-spacing: .12em;
+  line-height: 28px;
+}
+
+/* ---------- command list with ▶ cursor ---------- */
+.command-list { list-style: none; margin: 0; padding: 0; }
+.command-list li + li { margin-top: 4px; }
+
+.command {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 4px 0 4px 28px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.command::before {
+  content: "▶";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  font-size: .8em;
+  line-height: 1.95;
+  opacity: 0;
+}
+
+.command:hover::before,
+.command:focus-visible::before,
+.command.is-active::before {
+  opacity: 1;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+.command:hover,
+.command:focus-visible,
+.command.is-active { color: var(--accent); }
+
+.command:focus-visible { outline: none; }
+
+.command.is-pinned::after {
+  content: "★";
+  position: absolute;
+  right: 0;
+  color: var(--accent);
+  font-size: .8em;
+  line-height: 2.1;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- project detail (expands under the list) ---------- */
+.detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s ease;
+}
+.detail.is-open { grid-template-rows: 1fr; }
+
+.detail-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility .3s;
+}
+.detail.is-open .detail-inner { visibility: visible; }
+
+.detail.is-open .detail-inner {
+  border-top: 3px dashed #fff;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.shot {
+  display: block;
+  border: 3px solid #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  image-rendering: auto;
+  transition: transform .4s ease;
+}
+.shot:hover img { transform: scale(1.04); }
+
+.detail h3 {
+  margin: 12px 0 4px;
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--accent);
+}
+
+.detail p { margin: 0 0 10px; font-size: 15px; color: var(--dim); }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.tags li {
+  padding: 0 8px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.command-link {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 3px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.command-link::before { content: "▶ "; }
+.command-link:hover,
+.command-link:focus-visible { background: var(--accent); color: #000; outline: none; }
+
+/* ---------- slime ---------- */
+.slime-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  width: min(100%, 520px);
+  -webkit-tap-highlight-color: transparent;
+}
+.slime-btn:focus-visible { outline: 3px dashed var(--accent); outline-offset: 8px; border-radius: 12px; }
+
+.slime { display: block; width: 100%; height: auto; overflow: visible; }
+
+.slime-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wobble 2.4s ease-in-out infinite;
+}
+
+.slime-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: shadow 2.4s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.035, .965); }
+}
+@keyframes shadow {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
+.slime-btn.is-jumping .slime-body  { animation: jump .7s cubic-bezier(.3, .7, .4, 1); }
+.slime-btn.is-jumping .slime-shadow { animation: shadow-jump .7s cubic-bezier(.3, .7, .4, 1); }
+
+@keyframes jump {
+  0%   { transform: translateY(0) scale(1, 1); }
+  15%  { transform: translateY(0) scale(1.15, .82); }
+  45%  { transform: translateY(-70px) scale(.9, 1.12); }
+  75%  { transform: translateY(0) scale(1.12, .88); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes shadow-jump {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45%      { transform: scale(.6); opacity: .5; }
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform .08s ease;
+}
+.eye.is-blinking { transform: scaleY(.08); }
+
+.mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transition: transform .2s ease;
+}
+.slime-btn:hover .mouth,
+.slime-btn.is-happy .mouth { transform: scale(1.25, 1.5); }
+
+/* ---------- message box under the slime ---------- */
+.message-window {
+  width: min(100%, 560px);
+  min-height: 92px;
+  padding: 18px 46px 18px 24px;
+}
+.message-window p { margin: 0; }
+
+.caret {
+  position: absolute;
+  right: 18px;
+  bottom: 10px;
+  font-size: 14px;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ---------- right side ---------- */
+.stats { margin: 0; }
+.stats div { display: flex; justify-content: space-between; gap: 12px; }
+.stats dt { color: var(--dim); white-space: nowrap; }
+.stats dd { margin: 0; text-align: right; }
+
+.profile-text { margin: 0; font-size: 16px; white-space: pre-line; }
+.profile-text .untyped { visibility: hidden; }
+.profile-text .cursor { animation: caret .6s steps(1) infinite; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "center center"
+      "works  side";
+  }
+  .center { grid-area: center; position: static; padding-top: 0; }
+  .menu-window { grid-area: works; }
+  .side { grid-area: side; }
+  .slime-btn { width: min(100%, 380px); }
+}
+
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-areas: "center" "side" "works";
+    gap: 28px;
+    padding: 28px 16px;
+  }
+  .slime-btn { width: min(100%, 300px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

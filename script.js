@@ -35,6 +35,13 @@ const projects = [
     desc: "Banking app with a RESTful API on the MERN stack. Capstone project for MIT's web development certificate program.",
     tech: ["React", "Node.js (Express)", "MongoDB Atlas", "Firebase Auth", "AWS EC2", "Nginx", "Docker"],
   },
+  {
+    name: "Bus Tracker",
+    img: "images/busTracker.jpg",
+    link: "https://sugiyak.github.io/Realtime-Bus-Tracking/",
+    desc: "Live map of Boston's Route 1 buses. Polls the MBTA REST API every 15 seconds and moves each bus marker, with its heading, current stop and how full it is.",
+    tech: ["JavaScript", "REST API (MBTA)", "Leaflet", "OpenStreetMap"],
+  },
 ];
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

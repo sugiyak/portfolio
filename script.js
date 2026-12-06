@@ -18,7 +18,7 @@ const projects = [
     name: "Mapper",
     img: "images/mapper.jpg",
     link: "https://sugiyak.github.io/mapandlist/",
-    desc: "Finds places near you and lists them beside a map, so you can compare driving, cycling and walking times at a glance, then download the list for Excel.",
+    desc: "Compare nearby places without Google Maps. Lists genre, opening hours and travel times side by side using open data, with no account or tracking, and exports to Excel.",
     tech: ["React", "Leaflet", "OpenStreetMap", "React Bootstrap"],
   },
   {

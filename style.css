@@ -267,10 +267,10 @@ a { color: inherit; }
 /* ---------- message box under the slime ---------- */
 .message-window {
   width: min(100%, 560px);
-  min-height: 92px;
+  min-height: 160px; /* four rows, so the box keeps its size between messages */
   padding: 18px 46px 18px 24px;
 }
-.message-window p { margin: 0; }
+.message-window p { margin: 0; white-space: pre-line; }
 
 .caret {
   position: absolute;

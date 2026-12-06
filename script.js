@@ -214,12 +214,15 @@ if (!reduceMotion) setTimeout(blink, 2000);
 
 // ---------- poke the slime ----------
 const slime = document.getElementById("slime");
+// what the message box says when the slime is clicked, in order
 const pokeLines = [
-  "The slime jumps for joy!",
-  "The slime wants you to check out the WORKS menu.",
-  "The slime wobbles happily.",
-  "The slime says: Kei is open to new quests!",
-  "Squish! The slime is fine.",
+  "You attack!\nThe slime files an HR report.\nCRITICAL DAMAGE!",
+  "The slime tells a self-deprecating slime joke.\nYou don't know how to react.\nStatus effect: Awkward Silence",
+  "You inspect the slime.\nNothing found.",
+  "The slime raises a SEV1 ticket!\nYou can't move for 3 turns.",
+  "You are still stuck on the SEV1 ticket.\nThe slime attacks!\nYou take 1 damage.",
+  "You are still stuck on the SEV1 ticket.\nThe slime attacks again!\nYou take 1 damage.",
+  "You quickly resolve the SEV1 ticket!\nThe slime is amazed.",
 ];
 let pokeIndex = 0;
 slime.addEventListener("click", () => {

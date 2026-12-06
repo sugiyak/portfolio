@@ -16,10 +16,10 @@ const projects = [
   },
   {
     name: "Mapper",
-    img: "images/gmapTable.jpg",
-    link: "https://gmapstableviewer.netlify.app",
-    desc: "Search for multiple places and directions at once, then export the results straight to Excel.",
-    tech: ["React", "Google Maps API", "CSS", "React Bootstrap"],
+    img: "images/mapper.jpg",
+    link: "https://sugiyak.github.io/mapandlist/",
+    desc: "Finds places near you and lists them beside a map, so you can compare driving, cycling and walking times at a glance, then download the list for Excel.",
+    tech: ["React", "Leaflet", "OpenStreetMap", "React Bootstrap"],
   },
   {
     name: "MyBank",

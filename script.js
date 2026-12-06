@@ -3,7 +3,7 @@ const projects = [
   {
     name: "Chopper",
     img: "images/chopper.jpg",
-    link: "https://text-chopper.netlify.app",
+    link: "https://sugiyak.github.io/chopper/",
     desc: "Translation editor that splits long text with Sentence Boundary Detection and lets you edit your translation in a simple, elegant interface.",
     tech: ["Next.js", "TypeScript", "shadcn/ui"],
   },

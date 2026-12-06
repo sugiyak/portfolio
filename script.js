@@ -24,9 +24,9 @@ const projects = [
   {
     name: "MyBank",
     img: "images/myBank.jpg",
-    link: "https://kei-mybank.netlify.app",
-    desc: "Banking app with a RESTful API on the MERN stack. Capstone project for MIT's web development certificate program.",
-    tech: ["React", "Node.js (Express)", "MongoDB Atlas", "Firebase Auth", "AWS EC2", "Nginx", "Docker"],
+    link: "https://dbsdxg89ch67x.cloudfront.net",
+    desc: "Mock banking app with sign-in, deposits and withdrawals. Began as my MERN capstone for MIT's web development certificate program, then rebuilt as a serverless app on AWS.",
+    tech: ["React", "Node.js (Express)", "AWS Lambda", "API Gateway", "DynamoDB", "Cognito", "S3 + CloudFront"],
   },
   {
     name: "Bus Tracker",

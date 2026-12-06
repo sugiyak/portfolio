@@ -10,9 +10,9 @@ const projects = [
   {
     name: "Cultural Magazine",
     img: "images/hooked_magazine.jpg",
-    link: "https://hooked-magazine.com",
-    desc: "Fully responsive magazine site with smooth animations and modern design.",
-    tech: ["Next.js", "TypeScript", "SCSS", "Supabase"],
+    link: "https://sugiyak.github.io/hooked/",
+    desc: "Responsive magazine about Japanese fishing culture, with an animated landing page and illustrated stories, from squid lures to stepladders in Tokyo Bay.",
+    tech: ["Next.js", "TypeScript", "SCSS"],
   },
   {
     name: "Mapper",

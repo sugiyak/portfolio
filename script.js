@@ -1,6 +1,13 @@
 // ---------- project data ----------
 const projects = [
   {
+    name: "SecondNote",
+    img: "images/secondnote.jpg",
+    link: "https://github.com/sugiyak/secondnote",
+    desc: "Mac app that turns meetings into a transcript with speakers, a summary and action items. Everything runs on your Mac, with no account or server. Began as my paid web service, then rebuilt as a free native app.",
+    tech: ["Swift", "SwiftUI", "Apple Foundation Models", "SpeechAnalyzer", "Core Audio", "Nemotron (NVIDIA)"],
+  },
+  {
     name: "Chopper",
     img: "images/chopper.jpg",
     link: "https://sugiyak.github.io/chopper/",
@@ -100,7 +107,9 @@ function show(i) {
     return li;
   }));
   detailLink.href = p.link;
-  detailLink.setAttribute("aria-label", `Visit ${p.name}`);
+  const isCode = p.link.startsWith("https://github.com/");
+  detailLink.textContent = isCode ? "View code" : "Visit site";
+  detailLink.setAttribute("aria-label", isCode ? `View code of ${p.name}` : `Visit ${p.name}`);
   detail.classList.add("is-open");
   buttons.forEach((b, j) => {
     b.classList.toggle("is-active", j === i);
